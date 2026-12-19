@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>for my mo 🍉 | ขอโทษนะ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Mali for cute hand-drawn Thai/English feel & Noto Sans SC for Chinese -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Color Palette & Base Variables */
+        :root {
+            --bg-cream: #FFF9F2;
+            --stroke-brown: #3D2B27;
+            --pastel-pink: #FFD6E7;
+            --pastel-lavender: #E4D4F4;
+            --soft-rose: #FFB8D2;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--stroke-brown);
+            font-family: 'Mali', 'Noto Sans SC', cursive, sans-serif;
+            overflow: hidden;
+            height: 100dvh;
+            width: 100vw;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Subtle pastel polka dot background */
+        .bg-doodle-dots {
+            background-image:
+                radial-gradient(var(--pastel-pink) 2.5px, transparent 2.5px),
+                radial-gradient(var(--pastel-lavender) 2.5px, transparent 2.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Hand-drawn rounded pill badge */
+        .doodle-pill {
+            background-color: var(--stroke-brown);
+            color: var(--bg-cream);
+            border: 2.5px solid var(--stroke-brown);
+            border-radius: 9999px;
+            box-shadow: 0 3px 0 var(--pastel-pink);
+        }
+
+        /* Hand-drawn rounded card */
+        .doodle-card {
+            background-color: rgba(255, 255, 255, 0.94);
+            border: 3.5px solid var(--stroke-brown);
+            border-radius: 28px 24px 30px 26px / 25px 29px 24px 28px;
+            box-shadow: 6px 6px 0 var(--pastel-pink), 6px 6px 0 3px var(--stroke-brown);
+        }
+
+        /* Polaroid hand-drawn photo frame */
+        .doodle-polaroid {
+            background-color: #FFFFFF;
+            border: 3.5px solid var(--stroke-brown);
+            border-radius: 22px 18px 24px 20px / 20px 23px 19px 22px;
+            box-shadow: 5px 5px 0 var(--pastel-lavender), 5px 5px 0 3px var(--stroke-brown);
+            padding: 10px 10px 14px 10px;
+        }
+
+        /* Pastel washi tape sticker */
+        .washi-tape {
+            background-color: rgba(255, 214, 231, 0.88);
+            border: 2px solid var(--stroke-brown);
+            border-radius: 4px;
+            box-shadow: 0 2px 0 rgba(61, 43, 39, 0.15);
+        }
+
+        /* Tactile doodle button */
+        .doodle-btn {
+            background-color: var(--pastel-pink);
+            color: var(--stroke-brown);
+            border: 3.5px solid var(--stroke-brown);
+            border-radius: 9999px;
+            box-shadow: 0 5px 0 var(--stroke-brown);
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease;
+        }
+
+        .doodle-btn:hover {
+            background-color: var(--soft-rose);
+        }
+
+        .doodle-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 var(--stroke-brown);
+        }
+
+        /* Smooth fade + gentle pop transition for rotating apology text */
+        .apology-fade {
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .apology-hidden {
+            opacity: 0;
+            transform: translateY(6px) scale(0.95);
+        }
+
+        .apology-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Language dot indicator */
+        .lang-dot {
+            transition: all 0.35s ease;
+            background-color: var(--pastel-lavender);
+            border: 2px solid var(--stroke-brown);
+        }
+
+        .lang-dot.active {
+            width: 24px;
+            background-color: var(--stroke-brown);
+        }
+
+        /* Gentle floating animation for the photo frame */
+        @keyframes gentle-bob {
+            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-5px) rotate(1deg); }
+        }
+
+        .animate-bob {
+            animation: gentle-bob 4s ease-in-out infinite;
+        }
+
+        /* Bouncing pointing finger animations */
+        @keyframes bounce-right {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+        @keyframes bounce-left {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-5px); }
+        }
+        @keyframes bounce-down {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+        @keyframes bounce-up {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .point-right { animation: bounce-right 1s ease-in-out infinite; }
+        .point-left { animation: bounce-left 1s ease-in-out infinite; }
+        .point-down { animation: bounce-down 1s ease-in-out infinite; }
+        .point-up { animation: bounce-up 1s ease-in-out infinite; }
+
+        /* Floating & bursting emoji stickers */
+        @keyframes float-burst {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+            }
+            18% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--tx) * 0.25), calc(-50% + var(--ty) * 0.25)) scale(1.1) rotate(calc(var(--rot) * 0.3));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--scale-end)) rotate(var(--rot));
+            }
+        }
+
+        .sticker-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            will-change: transform, opacity;
+            animation: float-burst var(--duration) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Celebratory modal pop-in */
+        @keyframes modal-pop {
+            0% { opacity: 0; transform: scale(0.72); }
+            70% { transform: scale(1.04); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-modal-pop {
+            animation: modal-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Toast notification animation */
+        @keyframes toast-in-out {
+            0% { opacity: 0; transform: translate(-50%, 16px) scale(0.92); }
+            15%, 85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -12px) scale(0.95); }
+        }
+
+        .animate-toast {
+            animation: toast-in-out 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-between p-4 sm:p-6 bg-doodle-dots">
+
+    <!-- Particle container for floating hearts, roses & watermelons -->
+    <div id="particle-layer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+    <!-- Header: Minimal doodle greeting & Top Badge "for my mo 🍉" (Change #1) -->
+    <header class="relative z-30 w-full max-w-md flex items-center justify-between pt-1 px-1">
+        <div class="flex items-center gap-1.5">
+            <span class="text-2xl sm:text-3xl font-bold tracking-wide" style="text-shadow: 2.5px 2.5px 0 #E4D4F4;">
+                I...
+            </span>
+            <span class="text-sm font-bold text-[#FFB8D2] tracking-widest">●●●</span>
+        </div>
+        <div class="doodle-pill px-4 py-1 text-xs sm:text-sm font-bold tracking-wide flex items-center gap-1">
+            <span>for my mo</span>
+            <span>🍉</span>
+        </div>
+    </header>
+
+    <!-- Main Content: Polaroid Couple Photo Frame & Rotating Apology Card -->
+    <main class="relative z-30 flex flex-col items-center justify-center w-full max-w-md flex-1 gap-4 my-1">
+
+        <!-- Change #2: Couple Photo inside hand-drawn Polaroid frame -->
+        <div class="relative w-64 sm:w-72 animate-bob my-1">
+            <!-- Washi tape sticker on top center -->
+            <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 -rotate-3 z-20 pointer-events-none"></div>
+
+            <!-- Decorative stickers around the frame -->
+            <span class="absolute -top-4 -left-4 text-2xl -rotate-12 z-20 pointer-events-none">💖</span>
+            <span class="absolute -bottom-3 -right-4 text-3xl rotate-12 z-20 pointer-events-none">🍉</span>
+            <span class="absolute bottom-6 -left-5 text-xl -rotate-6 z-20 pointer-events-none">✨</span>
+
+            <div class="doodle-polaroid relative">
+                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden border-2 border-[#3D2B27] bg-[#FFD6E7]/40">
+                    <!-- Couple photo with graceful fallback -->
+                    <img
+                        src="12534_3.jpg"
+                        alt="รูปคู่ของเรากับพี่โม"
+                        class="w-full h-full object-cover object-center"
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x300/FFD6E7/3D2B27?text=My+Mo+%F0%9F%8D%89';"
+                    />
+                </div>
+                <div class="mt-2 flex items-center justify-between px-1 text-xs font-bold text-[#3D2B27]/75">
+                    <span>with my favorite person</span>
+                    <span>💕🍉</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Change #3: Rotating Apology Card -->
+        <div class="doodle-card w-full px-5 py-5 sm:py-6 text-center relative">
+            <!-- Cute corner stickers -->
+            <span class="absolute -top-4 -right-3 text-3xl transform rotate-12 select-none pointer-events-none">🍉</span>
+            <span class="absolute -bottom-3 -left-3 text-2xl transform -rotate-12 select-none pointer-events-none">💕</span>
+
+            <!-- Text Display -->
+            <div class="min-h-[68px] sm:min-h-[76px] flex items-center justify-center">
+                <h1 id="apology-text" class="text-lg sm:text-xl font-bold leading-relaxed text-[#3D2B27] apology-fade apology-visible">
+                    วันนี้เค้าตอบแชทแกช้าไปเยอะเลยย🥺
+                </h1>
+            </div>
+
+            <!-- Language Dot Indicators -->
+            <div class="mt-3 flex flex-col items-center gap-1.5">
+                <div class="flex items-center justify-center gap-2">
+                    <span class="lang-dot active h-2 w-2 rounded-full"></span>
+                    <span class="lang-dot h-2 w-2 rounded-full"></span>
+                    <span class="lang-dot h-2 w-2 rounded-full"></span>
+                    <span class="lang-dot h-2 w-2 rounded-full"></span>
+                </div>
+                <span id="lang-label" class="text-[11px] font-bold tracking-widest text-[#3D2B27]/60 uppercase">
+                    TH • ไทย
+                </span>
+            </div>
+        </div>
+
+        <!-- Change #4: Updated instruction text -->
+        <p class="text-xs sm:text-sm text-[#3D2B27]/80 font-semibold text-center px-2">
+            แตะหน้าจอเพื่อให้คนสวยรับหัวใจจากเค้า
+        </p>
+    </main>
+
+    <!-- Change #5: Bottom Interactive Button surrounded by pointing fingers -->
+    <footer class="relative z-30 w-full max-w-sm pb-2 pt-0 flex flex-col items-center">
+        <!-- Bouncing fingers pointing down -->
+        <div class="flex items-center justify-center gap-8 text-lg mb-0.5 pointer-events-none">
+            <span class="point-down">👇</span>
+            <span class="point-down" style="animation-delay: 0.2s;">👇</span>
+        </div>
+
+        <div class="flex items-center justify-center w-full gap-2">
+            <span class="text-xl sm:text-2xl point-right pointer-events-none">👉</span>
+            <button id="forgive-btn" class="doodle-btn flex-1 py-3 px-4 text-base sm:text-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>ดีขึ้นแล้วแกกดตรงนี้</span>
+            </button>
+            <span class="text-xl sm:text-2xl point-left pointer-events-none">👈</span>
+        </div>
+
+        <!-- Bouncing fingers pointing up -->
+        <div class="flex items-center justify-center gap-8 text-lg mt-0.5 pointer-events-none">
+            <span class="point-up" style="animation-delay: 0.1s;">👆</span>
+            <span class="point-up" style="animation-delay: 0.3s;">👆</span>
+        </div>
+    </footer>
+
+    <!-- Change #6 & #7: First Popup Modal with TWO side-by-side buttons -->
+    <div id="forgive-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-[#3D2B27]/35 backdrop-blur-[2px]">
+        <div class="doodle-card w-full max-w-sm p-6 sm:p-7 text-center animate-modal-pop bg-[#FFF9F2] relative">
+            <div class="text-5xl mb-3">💖🍉</div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#3D2B27] leading-snug mb-6">
+                หายงอนแล้วให้ทำสองนิ้ว✌️
+            </h2>
+            <div class="grid grid-cols-2 gap-3 w-full">
+                <!-- Left Button -->
+                <button id="not-forgive-btn" class="doodle-btn py-3 px-2.5 text-xs sm:text-sm font-bold bg-[#FFFFFF] hover:bg-[#FFF0F5] leading-tight flex items-center justify-center cursor-pointer">
+                    ไม่หายงอนหรอก
+                </button>
+                <!-- Right Button -->
+                <button id="will-send-btn" class="doodle-btn py-3 px-2.5 text-xs sm:text-sm font-bold bg-[#E4D4F4] hover:bg-[#D8C2EE] leading-tight flex items-center justify-center cursor-pointer">
+                    หายแล้วเดี๋ยวส่งให้ในแชท
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change #8: Extra Apology Popup Modal when clicking "ไม่หายงอนหรอก" -->
+    <div id="second-apology-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#3D2B27]/45 backdrop-blur-[3px]">
+        <div class="doodle-card w-full max-w-xs sm:max-w-sm p-6 sm:p-7 text-center animate-modal-pop bg-[#FFF9F2] relative">
+            <div class="text-5xl mb-3">🥺🌹</div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#C95C88] leading-snug mb-6">
+                เค้าขอโทษษ ดีกันนะ🥺🌹
+            </h2>
+            <button id="accept-second-btn" class="doodle-btn w-full py-3 px-6 text-base font-bold bg-[#FFD6E7] hover:bg-[#FFB8D2] cursor-pointer">
+                ดีกันก็ได้ 🥺💕
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Container (replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-12 left-1/2 z-[70] pointer-events-none"></div>
+
+    <script>
+        // 1. Apology messages in 4 languages (Change #3)
+        const messages = [
+            { text: "วันนี้เค้าตอบแชทแกช้าไปเยอะเลยย🥺", label: "TH • ไทย" },
+            { text: "I replied to your chats so late todayy 🥺", label: "EN • English" },
+            { text: "Hari ini aku telat banget bales chat kamu 🥺", label: "ID • Indonesia" },
+            { text: "今天我回复你的消息太慢啦 🥺", label: "ZH • 中文" }
+        ];
+
+        const apologyTextEl = document.getElementById('apology-text');
+        const langLabelEl = document.getElementById('lang-label');
+        const dots = document.querySelectorAll('.lang-dot');
+        const particleLayer = document.getElementById('particle-layer');
+
+        const forgiveBtn = document.getElementById('forgive-btn');
+        const forgiveModal = document.getElementById('forgive-modal');
+        const notForgiveBtn = document.getElementById('not-forgive-btn');
+        const willSendBtn = document.getElementById('will-send-btn');
+
+        const secondApologyModal = document.getElementById('second-apology-modal');
+        const acceptSecondBtn = document.getElementById('accept-second-btn');
+        const toastContainer = document.getElementById('toast-container');
+
+        let currentIndex = 0;
+        const defaultStickers = ['❤️', '💕', '💖', '🍉', '🍉'];
+        const roseStickers = ['🌹', '🥺', '💖', '💕', '🍉', '🌹'];
+
+        // 2. Rotate apology text automatically every 2.8 seconds
+        function rotateMessage() {
+            apologyTextEl.classList.remove('apology-visible');
+            apologyTextEl.classList.add('apology-hidden');
+
+            setTimeout(() => {
+                currentIndex = (currentIndex + 1) % messages.length;
+                const current = messages[currentIndex];
+
+                apologyTextEl.textContent = current.text;
+                langLabelEl.textContent = current.label;
+
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === currentIndex);
+                });
+
+                apologyTextEl.classList.remove('apology-hidden');
+                apologyTextEl.classList.add('apology-visible');
+            }, 350);
+        }
+
+        setInterval(rotateMessage, 2800);
+
+        // 3. Create floating & bursting stickers
+        function spawnSticker(x, y, isBurst = false, pool = defaultStickers) {
+            const el = document.createElement('div');
+            el.className = 'sticker-particle';
+            el.textContent = pool[Math.floor(Math.random() * pool.length)];
+
+            const size = isBurst ? (20 + Math.random() * 20) : (16 + Math.random() * 14);
+            el.style.fontSize = `${size}px`;
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+
+            const angle = Math.random() * Math.PI * 2;
+            const distance = isBurst ? (75 + Math.random() * 185) : (55 + Math.random() * 120);
+            const tx = Math.cos(angle) * distance;
+            const ty = Math.sin(angle) * distance - (isBurst ? 70 : 110);
+            const rot = (Math.random() - 0.5) * 140;
+            const duration = isBurst ? (1.1 + Math.random() * 0.7) : (2.4 + Math.random() * 1.1);
+            const scaleEnd = 0.5 + Math.random() * 0.5;
+
+            el.style.setProperty('--tx', `${tx}px`);
+            el.style.setProperty('--ty', `${ty}px`);
+            el.style.setProperty('--rot', `${rot}deg`);
+            el.style.setProperty('--duration', `${duration}s`);
+            el.style.setProperty('--scale-end', scaleEnd);
+
+            particleLayer.appendChild(el);
+
+            setTimeout(() => {
+                el.remove();
+            }, duration * 1000);
+        }
+
+        // Gently float stickers from center
+        setInterval(() => {
+            const cx = window.innerWidth / 2 + (Math.random() - 0.5) * 90;
+            const cy = window.innerHeight / 2 + (Math.random() - 0.5) * 50;
+            spawnSticker(cx, cy, false, defaultStickers);
+        }, 700);
+
+        // Tap/click anywhere to burst hearts & watermelons
+        document.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            for (let i = 0; i < 6; i++) {
+                spawnSticker(e.clientX, e.clientY, true, defaultStickers);
+            }
+        });
+
+        function celebrate(pool = defaultStickers, count = 32) {
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    spawnSticker(cx, cy, true, pool);
+                }, i * 24);
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'animate-toast doodle-pill px-5 py-2.5 text-sm font-bold whitespace-nowrap shadow-lg';
+            toast.textContent = msg;
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.remove(), 2900);
+        }
+
+        // 4. Modal Interactions
+        forgiveBtn.addEventListener('click', () => {
+            celebrate(defaultStickers, 26);
+            forgiveModal.classList.remove('hidden');
+            forgiveModal.classList.add('flex');
+        });
+
+        // Right button: "หายแล้วเดี๋ยวส่งให้ในแชท"
+        willSendBtn.addEventListener('click', () => {
+            celebrate(defaultStickers, 38);
+            forgiveModal.classList.add('hidden');
+            forgiveModal.classList.remove('flex');
+            showToast('เย้! เค้าจะรอรูปสองนิ้วในแชทนะ ✌️💕');
+        });
+
+        // Left button: "ไม่หายงอนหรอก" -> pop up second apology modal with roses
+        notForgiveBtn.addEventListener('click', () => {
+            celebrate(roseStickers, 30);
+            secondApologyModal.classList.remove('hidden');
+            secondApologyModal.classList.add('flex');
+        });
+
+        // Accept button inside the second modal
+        acceptSecondBtn.addEventListener('click', () => {
+            celebrate(roseStickers, 38);
+            secondApologyModal.classList.add('hidden');
+            secondApologyModal.classList.remove('flex');
+            forgiveModal.classList.add('hidden');
+            forgiveModal.classList.remove('flex');
+            showToast('ขอบคุณที่ยอมดีกันนะ รักที่สุดเลยย 🥺🌹');
+        });
+    </script>
+</body>
+</html>
